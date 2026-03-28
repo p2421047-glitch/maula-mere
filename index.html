@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday — Karisma</title>
+<style>
+  :root{
+    --paper:#f3eadc;
+    --accent:#caa67a;
+    --soft:#e7d9c7;
+    --text:#2b2320;
+    --muted:#8a7a70;
+    --control-bg: rgba(30,20,16,0.72);
+  }
+  html,body{height:100%;margin:0;font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial; background:var(--paper);}
+  body{
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03), transparent 6%),
+                      linear-gradient(180deg,#fbf6ef,#f6efe0);
+  }
+
+  /* rest of page styling (kept from previous upgraded version) */
+  .paperTexture{ position:fixed; inset:0; z-index:-12; pointer-events:none; background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.04), transparent 10%),
+      repeating-radial-gradient(circle at 30% 30%, rgba(0,0,0,0.01) 0 1px, transparent 1px 6px); filter:contrast(1.02) saturate(.98); }
+  .vignette{ position:fixed; inset:0; pointer-events:none; z-index:-9; background: radial-gradient(ellipse at center, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.06) 100%); }
+
+  .bgCollage{ position:fixed; inset:0; z-index:-8; pointer-events:none; overflow:hidden; }
+  .bgCollage .bgImg{ position:absolute; width:42vw; height:36vh; background-size:cover; background-position:center; opacity:0.14; filter:grayscale(.12) saturate(.85) contrast(.98) blur(2px); mix-blend-mode:soft-light; border-radius:12px; transform-origin:center; }
+  .bgImg.a{ left:-6vw; top:6vh; transform:rotate(-8deg) scale(1.05); }
+  .bgImg.b{ right:-8vw; top:10vh; transform:rotate(6deg) scale(1.02); }
+  .bgImg.c{ left:6vw; bottom:18vh; transform:rotate(5deg) scale(.95); }
+  .bgImg.d{ right:10vw; bottom:6vh; transform:rotate(-6deg) scale(.98); }
+  .bgImg.e{ left:36vw; top:2vh; width:32vw; height:28vh; transform:rotate(-10deg) scale(.9); }
+
+  #fwCanvas{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+
+  .titleGlow{ position:fixed; width:92vw; height:46vh; z-index:5; pointer-events:none; left:50%; top:50%; transform:translate(-50%,-48%); background:
+      radial-gradient(ellipse at center, rgba(255,236,200,0.18), rgba(240,200,150,0.06) 30%, transparent 52%),
+      radial-gradient(ellipse at 50% 60%, rgba(255,205,150,0.10), transparent 40%); filter: blur(36px) saturate(1.03); border-radius:40%; transition:opacity .6s ease; mix-blend-mode: screen; }
+  .titleGlow:after{ content:""; position:absolute; inset: -8% -8% -8% -8%; background: radial-gradient(circle at 50% 40%, rgba(255,230,200,0.08), transparent 30%); filter: blur(30px); animation: glowPulse 3.8s ease-in-out infinite; }
+  @keyframes glowPulse{ 0%{ transform:scale(0.98); opacity:0.88; } 50%{ transform:scale(1.05); opacity:1; } 100%{ transform:scale(0.98); opacity:0.88; } }
+
+  .heroTitleWrap{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:6; pointer-events:none; }
+  .big-title{ font-weight:900; font-size: clamp(44px, 10vw, 120px); line-height:1; color:#3e2f25; text-align:center; transform-origin:center; letter-spacing:1.6px; padding:8px 20px; background: linear-gradient(90deg,#3e2f25 0%, #5b4636 100%); -webkit-background-clip: text; background-clip: text; color:transparent; position:relative; text-shadow: 0 8px 36px rgba(110,80,50,0.14), 0 2px 10px rgba(0,0,0,0.12); }
+  @keyframes titlePulse{ 0%{ transform: scale(1) translateY(0); } 40%{ transform: scale(1.03) translateY(-6px); } 100%{ transform: scale(1) translateY(0); } }
+
+  .contentWrap{ position:relative; z-index:7; max-width:980px; margin:calc(70vh + 20px) auto 80px auto; padding:20px; box-sizing:border-box; }
+
+  .card{ background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,250,243,0.94)); border-radius:18px; padding:24px; box-shadow: 0 14px 38px rgba(20,12,8,0.08); border:1px solid rgba(25,20,18,0.04); overflow:hidden; display:grid; grid-template-columns: 1fr 320px; gap:20px; align-items:start; }
+  .left{ padding:8px 6px; } .tagline{ color:var(--accent); font-weight:700; font-size:13px; background:rgba(202,166,122,0.06); padding:6px 10px; border-radius:999px; display:inline-block; }
+  .heading{ font-size:28px; margin:8px 0 4px; color:var(--text); font-weight:700; } .sub{ color:var(--muted); font-size:14px; margin-bottom:12px; }
+
+  .polaroid-area{ display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; justify-content:flex-start; }
+  .polaroid{ width:140px; background:linear-gradient(180deg,#fff,#fff8f4); padding:10px 10px 18px 10px; border-radius:8px; box-shadow: 0 10px 22px rgba(20,15,12,0.06); border:1px solid rgba(0,0,0,0.03); transform-origin:center; transition:transform .22s ease; position:relative;}
+  .polaroid img{ display:block; width:100%; height:130px; object-fit:cover; border-radius:6px; background:#efe7db; } .caption{ font-size:12px; margin-top:8px; color:var(--muted); text-align:center; }
+
+  .polaroid:nth-child(1){ transform: rotate(-7deg); margin-top:6px; } .polaroid:nth-child(2){ transform: rotate(5deg); } .polaroid:nth-child(3){ transform: rotate(-2deg); margin-top:10px; transform-origin:center; } .polaroid:nth-child(4){ transform: rotate(6deg); } .polaroid:nth-child(5){ transform: rotate(-1deg); margin-top:12px; }
+  .polaroid:hover{ transform:scale(1.05) rotate(0deg); z-index:30; }
+
+  .right{ padding:12px 10px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center; } .datepill{ background:rgba(202,166,122,0.06); padding:10px 14px; border-radius:12px; border:1px solid rgba(202,166,122,0.08); font-weight:600; color:var(--accent); }
+
+  .messageWrap{ margin-top:18px; background: linear-gradient(180deg, rgba(255,250,244,0.9), rgba(247,240,229,0.95)); padding:36px 28px; border-radius:12px; box-shadow:0 12px 26px rgba(18,12,8,0.06); opacity:0; transform:translateY(26px) scale(.997); transition:opacity .9s ease, transform .9s ease; }
+  .messageWrap.visible{ opacity:1; transform:translateY(0) scale(1); } .messageWrap h2{ margin:0 0 12px 0; font-size:20px; color:var(--text); } .messageWrap p{ margin:0; color:var(--muted); line-height:1.8; font-size:16px; white-space:pre-wrap; }
+
+  .modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:60; background:rgba(8,6,5,0.6); } .modal.show{ display:flex; } .modal img{ max-width:92vw; max-height:92vh; border-radius:8px; box-shadow:0 20px 70px rgba(0,0,0,0.6); }
+
+  @media (max-width:900px){ .card{ grid-template-columns:1fr; } .polaroid{ width:40%; } .big-title{ font-size: clamp(36px, 12vw, 72px); } } @media (max-width:520px){ .polaroid{ width:48%; } .heading{ font-size:20px; } .card{ padding:12px; } .contentWrap{ margin-top:calc(58vh + 16px); } .bgCollage{ display:none; } }
+
+  .paper-edge{ height:12px; border-radius:0 0 12px 12px; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.02)); margin-top:10px; } .polaroid:focus{ outline:2px dashed rgba(202,166,122,0.28); outline-offset:6px; }
+</style>
+</head>
+<body>
+
+<!-- textures + bg images -->
+<div class="paperTexture" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="bgCollage" aria-hidden="true">
+  <div class="bgImg a" style="background-image:url('https://images.unsplash.com/photo-1504544988611-9d2f3b2a0b4f?auto=format&fit=crop&w=1200&q=60');"></div>
+  <div class="bgImg b" style="background-image:url('https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1200&q=60');"></div>
+  <div class="bgImg c" style="background-image:url('https://images.unsplash.com/photo-1465188162913-8fbf7194ce8f?auto=format&fit=crop&w=1200&q=60');"></div>
+  <div class="bgImg d" style="background-image:url('https://images.unsplash.com/photo-1505692952048-ff4a1c9b9f3f?auto=format&fit=crop&w=1200&q=60');"></div>
+  <div class="bgImg e" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=60');"></div>
+</div>
+
+<!-- fireworks canvas -->
+<canvas id="fwCanvas" aria-hidden="true"></canvas>
+
+<!-- strong center glow + title -->
+<div class="titleGlow" aria-hidden="true"></div>
+<div class="heroTitleWrap" aria-hidden="false">
+  <h1 class="big-title" aria-label="Happy Birthday Karisma">Happy Birthday Karisma</h1>
+</div>
+
+<!-- main content -->
+<div class="contentWrap">
+  <main class="card" role="main" aria-label="Birthday card for Karisma">
+    <section class="left">
+      <div class="tagline">Happy Birthday • Pattani ✨</div>
+      <div class="heading">Happy Birthday Pattani</div>
+      <div class="sub">my Thangam • Gunduss • Thoppai — always you</div>
+
+      <div class="polaroid-area" aria-hidden="false">
+        <figure class="polaroid" tabindex="0" data-src="https://i.postimg.cc/Vv9XHKMb/Snapchat-820281296-(1c:\Users\ELCOT\Downloads\ytmp3free.cc_maula-mere-).jpg"><img src="https://i.postimg.cc/Vv9XHKMb/Snapchat-820281296-(1).jpg" alt="Photo 1"><figcaption class="caption">🐣</figcaption></figure>
+        <figure class="polaroid" tabindex="0" data-src="https://i.postimg.cc/qvD8NbTq/Snapchat-559004196.jpg"><img src="https://i.postimg.cc/qvD8NbTq/Snapchat-559004196.jpg" alt="Photo 2"><figcaption class="caption">💗</figcaption></figure>
+        <figure class="polaroid" tabindex="0" data-src="https://i.postimg.cc/fyFQpvN9/Picsart-26-01-11-16-43-59-433.jpg"><img src="https://i.postimg.cc/fyFQpvN9/Picsart-26-01-11-16-43-59-433.jpg" alt="Photo 3"><figcaption class="caption">🧸</figcaption></figure>
+        <figure class="polaroid" tabindex="0" data-src="https://i.postimg.cc/VNzp7htQ/IMG-20250824-165233.jpg"><img src="https://i.postimg.cc/VNzp7htQ/IMG-20250824-165233.jpg" alt="Photo 4"><figcaption class="caption">🫶</figcaption></figure>
+        <figure class="polaroid" tabindex="0" data-src="https://i.postimg.cc/KYvFKjJX/Snapchat-747037999.jpg"><img src="https://i.postimg.cc/KYvFKjJX/Snapchat-747037999.jpg" alt="Photo 5"><figcaption class="caption">🌷</figcaption></figure>
+      </div>
+
+      <div style="margin-top:12px;"><div class="scrolldown" aria-hidden="false"><div style="font-size:13px;color:var(--muted)">scroll for a little note ↓</div></div></div>
+    </section>
+
+    <aside class="right" aria-hidden="false">
+      <div class="datepill">Forever Young • Timeless</div>
+      <div style="font-size:14px;color:var(--muted); margin-top:6px;">from: your secret admirer</div>
+      <div style="font-size:12px;color:var(--muted); margin-top:8px;">(tip: tap any photo to enlarge)</div>
+    </aside>
+
+    <div style="grid-column:1 / -1; margin-top:18px;">
+      <section id="message" class="messageWrap" aria-labelledby="forYou">
+        <h2 id="forYou">For you, Karisma</h2>
+        <p id="longMessage">
+Hey Pattani — 
+
+Finally, it’s March 30 again… It’s not just a date. It’s the day the world felt a little softer, the sun felt warmer, and the air itself seemed to celebrate you. And it’s your birthday, EN CHELLA PATTANIIII! It’s a day I’ll always remember — the day we first met in person. I still remember how excited and nervous I was just to wish you a happy birthday and hand over that chocolate hahaha.
+
+It’s neither your fault nor mine that we aren’t able to talk like we used to. Sometimes life just moves people onto different paths. But that doesn’t change the fact that you’ve been an important part of my life and always will be in a special way. No one can replace the memories we made.
+
+A lot has happened this past year. As time moves forward, I’m going to focus more on my college, work hard, grow as a person, and build a good future for myself. But the memories and moments we shared will always stay with me. Just like waves returning to the shore, some memories always come back with a smile. And I’m really going to miss those moments in the coming years.
+
+And once again, HAPPYY BIRTHDAYYY to my beautiful, pretty, lovely, gorgeous, stunning, attractive, good-looking, alluring, appealing, striking, pleasing, elegant, graceful, refined, poised, polished, sophisticated, tasteful, exquisite, delicate, classy, charming, sweet, delightful, endearing, adorable, cute, winsome, fetching, magnificent, splendid, glorious, majestic, grand, breathtaking, spectacular, radiant, dazzling, pure, serene, calm, tranquil, ethereal, heavenly, angelic, divine, spoiled, ravishing, resplendent, sublime, opulent, luscious, captivating, enchanting, mesmerizing, spellbinding, hypnotic, fascinating, glamorous, picturesque, statuesque, flawless, immaculate BUJUKU BUJUKU GULAB JAMUN ✨
+
+I truly hope this year brings you happiness, peace, and all the good things you deserve. And don’t worry — I’ll always be here to deal with your bad decisions, random breakouts, and especially your mood swings like I always did. Whatever bad things may happen… just THANNI KUDII 😭
+
+With my warm and messy affection
+Your PUTTU ✨
+        </p>
+      </section>
+      <div class="paper-edge" aria-hidden="true"></div>
+    </div>
+  </main>
+</div>
+
+<!-- image modal -->
+<div id="modal" class="modal" role="dialog" aria-label="Photo viewer" onclick="closeModal()">
+  <img id="modalImg" src="" alt="Enlarged photo">
+</div>
+
+<script>
+
+/* ========== rest of page script: fireworks + modal + fade message ========== */
+
+/* Basic helpers */
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+/* Modal behavior for polaroids */
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+document.querySelectorAll('.polaroid').forEach(p=>{
+  p.addEventListener('click', () => {
+    const src = p.getAttribute('data-src') || p.querySelector('img').src;
+    if(!src || src.includes('IMAGE_LINK')) return;
+    modalImg.src = src;
+    modal.classList.add('show');
+  });
+  p.addEventListener('keydown', (e)=>{ if(e.key==='Enter') p.click(); });
+});
+function closeModal(){ modal.classList.remove('show'); setTimeout(()=> modalImg.src='',300); }
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+
+/* Fade-in message on scroll */
+const msg = document.querySelector('.messageWrap');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(ent=>{ if(ent.isIntersecting) msg.classList.add('visible'); });
+},{threshold:0.22});
+io.observe(msg);
+
+/* Fireworks canvas (enhanced but gentle) */
+const canvas = document.getElementById('fwCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+class Spark {
+  constructor(x,y,angle,speed,color,size,life){
+    this.x=x; this.y=y; this.vx=Math.cos(angle)*speed; this.vy=Math.sin(angle)*speed;
+    this.color=color; this.size=size; this.life=life; this.age=0; this.prev=[{x:this.x,y:this.y}];
+  }
+  step(){
+    this.prev.push({x:this.x,y:this.y});
+    if(this.prev.length>8) this.prev.shift();
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.02;
+    this.vx *= 0.995; this.vy *= 0.995; this.age++;
+  }
+  draw(ctx){
+    for(let i=0;i<this.prev.length;i++){
+      const p = this.prev[i]; const t = i / this.prev.length;
+      ctx.beginPath(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = this.color;
+      ctx.globalAlpha = Math.max(0, 0.18 * (1 - this.age/this.life) * (t));
+      ctx.arc(p.x, p.y, this.size*(0.9 * t + 0.2), 0, Math.PI*2); ctx.fill();
+    }
+    ctx.beginPath(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = this.color;
+    ctx.globalAlpha = Math.max(0, 1 - this.age/this.life); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill();
+  }
+  get dead(){ return this.age > this.life || this.x < -20 || this.x > W+20 || this.y > H+40; }
+}
+
+let sparks = [];
+const palettes = [['#ffd9c7','#ffd6f0','#ffd0e6'], ['#cdd7ff','#d2f1d8','#fff0b8'], ['#ffd6a8','#ffd0e6','#cfe8ff']];
+
+function spawnBurst(x,y,scale=1){
+  const palette = palettes[Math.floor(rand(0,palettes.length))];
+  const count = Math.floor(rand(18,36) * scale);
+  for(let i=0;i<count;i++){
+    const ang = rand(0, Math.PI*2); const sp = rand(2.2,6.4) * (0.9 + scale*0.6);
+    const col = palette[Math.floor(rand(0,palette.length))]; const size = rand(1.1,3.6) * (0.9 + scale*0.7);
+    const life = Math.floor(rand(50,120) * (0.9 + scale*0.7));
+    sparks.push(new Spark(x,y,ang,sp,col,size,life));
+  }
+  for(let k=0;k<3;k++){ const ang = rand(0,Math.PI*2); sparks.push(new Spark(x + Math.cos(ang)*4, y + Math.sin(ang)*4, ang, rand(0.4,1.6), '#fff7e8', rand(2.2,4.2), rand(40,80))); }
+}
+
+let lastTime = 0;
+function spawner(ts){
+  if(Math.random() < 0.03) spawnBurst(rand(0.08*W,0.92*W), rand(0.06*H,0.6*H), rand(0.6,1.0));
+  if(ts - lastTime > rand(700,1300)){ spawnBurst(rand(0.18*W,0.82*W), rand(0.06*H,0.62*H), rand(1.1,1.7)); lastTime = ts; }
+}
+
+function loop(ts){
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(8,6,4,0.06)'; ctx.fillRect(0,0,W,H);
+  spawner(ts);
+  for(let i=0;i<8;i++){ if(Math.random() < 0.06){ const x = rand(0,W); const y = rand(0,H*0.6); ctx.beginPath(); ctx.globalAlpha = Math.random()*0.06 + 0.02; ctx.fillStyle = 'rgba(255,255,255,1)'; ctx.arc(x,y, Math.random()*1.6, 0, Math.PI*2); ctx.fill(); } }
+  ctx.save(); sparks = sparks.filter(s => { s.step(); s.draw(ctx); return !s.dead; }); ctx.restore();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* fallback placeholders for missing images */
+document.querySelectorAll('.polaroid img').forEach(img=>{
+  img.addEventListener('error', ()=>{
+    img.style.objectFit='contain';
+    img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect fill="%23efe7db" width="100%" height="100%"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="%238a7a70">paste image URL here</text></svg>';
+  });
+});
+
+/* prevent accidental text selection on double-tap */
+document.addEventListener('touchstart', function(){}, {passive:true});
+</script>
+
+<!-- Hidden background music -->
+<audio id="bgMusic" loop autoplay style="display:none">
+  <source src="https://raw.githubusercontent.com/p2421047-glitch/maula-mere/main/ytmp3free.cc_maula-mere-maula-but-its-the-best-part-looped-vr-edits-youtubemp3free.org.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Script to enable mobile-friendly autoplay -->
+<script>
+const audio = document.getElementById('bgMusic');
+
+// Play on first tap anywhere (mobile-friendly)
+document.addEventListener('click', function() {
+  if(audio.paused){
+    audio.play().catch(()=>{}); // safely try to play
+  }
+}, { once: true });
+
+// Try autoplay on page load for desktop
+window.addEventListener('load', () => {
+  audio.play().catch(()=>{}); // may fail on mobile, no problem
+});
+</script>
+</body>
+</html>
